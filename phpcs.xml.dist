@@ -35,4 +35,15 @@
     <rule ref="Magento2.Functions.FunctionsDeprecatedWithoutArgument">
         <exclude-pattern>bootstrap.php</exclude-pattern>
     </rule>
+
+    <!--
+        ProfiledRedisBase is declared twice on purpose, once extending \Redis and once without it, so
+        the module compiles on a host without ext-redis. Only one of the two declarations runs.
+    -->
+    <rule ref="PSR1.Classes.ClassDeclaration.MultipleClasses">
+        <exclude-pattern>Model/Cache/ProfiledRedisBase.php</exclude-pattern>
+    </rule>
+    <rule ref="Generic.Classes.DuplicateClassName">
+        <exclude-pattern>Model/Cache/ProfiledRedisBase.php</exclude-pattern>
+    </rule>
 </ruleset>
