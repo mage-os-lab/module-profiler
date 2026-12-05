@@ -18,7 +18,7 @@ jobs:
       - uses: graycoreio/github-actions-magento2/supported-version@v9.3.0
         id: supported
         with:
-          project: ecosystem
+          project: mage-os
 
   # The reusable workflow below has no static-analysis job, so this runs one. It installs the
   # module standalone rather than inside a Magento project, because phpstan only needs the
