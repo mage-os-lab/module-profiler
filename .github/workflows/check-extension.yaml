@@ -15,7 +15,7 @@ jobs:
       matrix: ${{ steps.supported.outputs.matrix }}
     steps:
       - uses: actions/checkout@v4
-      - uses: graycoreio/github-actions-magento2/supported-version@v9.1.0
+      - uses: graycoreio/github-actions-magento2/supported-version@v9.3.0
         id: supported
         with:
           project: mage-os
@@ -49,7 +49,7 @@ jobs:
 
   check-extension:
     needs: compute-matrix
-    uses: graycoreio/github-actions-magento2/.github/workflows/check-extension.yaml@v9.1.0
+    uses: graycoreio/github-actions-magento2/.github/workflows/check-extension.yaml@v9.3.0
     with:
       matrix: ${{ needs.compute-matrix.outputs.matrix }}
       # The default mirror (https://mirror.mage-os.org/) only proxies magento/*
